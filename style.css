@@ -106,7 +106,6 @@ h2 { color: var(--accent); font-size: clamp(1.75rem, 3vw, 2.45rem); line-height:
 .copy li + li { margin-top: .35em; }
 .copy li::marker { color: var(--accent); }
 
-.placeholder { padding-block: 3rem; }
 .site-footer { border-top: 1px solid var(--line); background: #f7f3f5; }
 .footer-inner { padding-block: 1.6rem; color: var(--muted); font-size: .95rem; }
 .footer-inner span:first-child { color: var(--ink); font-weight: 700; }
@@ -116,3 +115,127 @@ h2 { color: var(--accent); font-size: clamp(1.75rem, 3vw, 2.45rem); line-height:
   .header-inner { gap: .2rem 1rem; }
   .section { grid-template-columns: 1fr; }
 }
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem clamp(1rem, 3vw, 2rem);
+  margin-block: 0;
+  padding: clamp(2rem, 5vw, 3.75rem) 0;
+  list-style: none;
+}
+
+.team-member a {
+  display: block;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.team-member a:hover h2 { text-decoration: underline; }
+
+.team-member img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  background: #f7f3f5;
+}
+
+.team-member h2 {
+  margin-top: .8rem;
+  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+}
+
+.team-member p { margin-top: .25rem; color: var(--muted); }
+
+@media (max-width: 760px) {
+  .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.workshops { padding-block: clamp(2rem, 5vw, 3.75rem); }
+.workshops > h2 { margin-bottom: 1.5rem; }
+
+.workshop {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1fr) minmax(0, 4fr);
+  gap: .6rem 2rem;
+  padding-block: clamp(1.25rem, 4vw, 2.5rem);
+  border-top: 1px solid var(--line);
+}
+
+.workshop:last-child { padding-bottom: 0; }
+
+.workshop-date { color: var(--accent); font-weight: 700; }
+
+.workshop h3 {
+  margin: 0;
+  font: 500 clamp(1.6rem, 3vw, 2.2rem)/1.15 Georgia, serif;
+}
+
+.workshop .workshop-speakers {
+  margin: .75rem 0 1.25rem;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+}
+
+.workshop-speakers strong { color: var(--ink); }
+
+@media (max-width: 670px) {
+  .workshop { grid-template-columns: 1fr; }
+}
+
+.workshop-speaker-portraits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 11rem));
+  gap: 1rem;
+}
+
+.workshop-speaker-portraits li + li { margin-top: 0; }
+
+.workshop-speaker-portraits img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: #f7f3f5;
+  margin-bottom: .5rem;
+}
+
+.workshop-speaker-portraits strong,
+.workshop-speaker-portraits span { display: block; }
+
+.workshop-speaker-portraits a { display: block; color: var(--accent); }
+
+.research-intro {
+  padding-block: clamp(1.5rem, 4vw, 2.5rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.research-topics {
+  gap: .5rem 1.25rem;
+  margin-top: .85rem;
+}
+
+.research-topics a,
+.research-papers a {
+  color: var(--accent);
+  text-underline-offset: .18em;
+}
+
+.research-papers {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.research-papers li + li {
+  margin-top: 1.15rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--line);
+}
+
+.research-papers a { font-weight: 700; }
+.research-papers p { margin-top: .16rem; }
+.research-venue { color: var(--muted); font-size: .95rem; }
